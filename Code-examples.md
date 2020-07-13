@@ -25,3 +25,16 @@ def train_batch(x: Tensor[Batch, Time]):
 x = sample_batch()
 train_batch(x)
 ```
+
+## Functions generic in shapes
+
+It should be possible to annotate arguments with arbitrary leading shapes:
+
+```python
+def foo(x: Tensor[..., Height, Width, Channels]):
+  ...
+x: Tensor[Batch, Height, Width, Channels]
+foo(x)  # Valid
+y: Tensor[Time, Batch, Height, Width, Channels]
+foo(y)  # Also valid
+```
