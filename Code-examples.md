@@ -49,6 +49,16 @@ output: Tensor[64, 64, 3] = make_model()
 
 This should not be just a cast; this should check that the return of `make_model` really is rank 3, with exactly these dimensions.
 
+## Repeat
+
+We should be able to verify operations that change shapes without changing the semantic meaning of each axis, e.g. repeat:
+
+```python
+a = np.zeros((64, 64, 3))
+# Looks reasonable. Totally wrong. The shape is actually (24576,).
+b: Tensor[128, 64, 3] = np.repeat(a, repeats=2)
+```
+
 # Symbol binding
 
 When we say that a shape is `[Batch]`, should `Batch` bind to a literal (e.g. 64)? Or should it only represent a type?
